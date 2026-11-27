@@ -12,7 +12,7 @@ executarEndpoint(static function (): void {
     }
     responder(200, [
         'sucesso' => true,
-        'mensagem' => 'Produto atualizado com sucesso.',
+        'mensagem' => 'Produto atualizado com sucesso,',
         'id' => $id,
     ]);
 });
