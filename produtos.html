@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Controle de estoque - Estoque</title>
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <header id="header" class="header dark-background d-flex flex-column">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <a href="produtos.html" class="logo d-flex align-items-center justify-content-center">
+      <h1 class="sitename"><i class="bi bi-box-seam-fill me-2"></i>Estoque</h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="produtos.html" id="menuLista" class="active"><i class="bi bi-box-seam navicon"></i> Produtos</a></li>
+        <li><a href="produto.html" id="menuCadastro" class=""><i class="bi bi-plus-circle navicon"></i> Cadastrar produto</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <main class="main">
+
+    <div class="page-title dark-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0" id="tituloPagina">Controle de estoque</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="produtos.html">Início</a></li>
+            <li class="current" id="migalha">Controle de estoque</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <section id="lista" class="crud section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Produtos</h2>
+        <p>Consulte, edite, veja o histórico de alterações ou exclua produtos.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Resumo (calculado a partir da listagem) -->
+        <div class="info-wrap">
+          <div class="row gy-4">
+            <div class="col-md-4">
+              <div class="info-item d-flex mb-0">
+                <i class="bi bi-box-seam flex-shrink-0"></i>
+                <div><h3 id="infoProdutos">0</h3><p>Produtos cadastrados</p></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="info-item d-flex mb-0">
+                <i class="bi bi-stack flex-shrink-0"></i>
+                <div><h3 id="infoItens">0</h3><p>Itens em estoque</p></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="info-item d-flex mb-0">
+                <i class="bi bi-currency-dollar flex-shrink-0"></i>
+                <div><h3 id="infoValor">R$ 0,00</h3><p>Valor em estoque</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela -->
+        <div class="form-card mt-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h3 class="h4 fw-bold mb-0">Lista de produtos</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <div class="input-group busca" style="width: 260px;">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="search" id="busca" class="form-control" placeholder="Buscar por nome ou descrição" aria-label="Buscar">
+              </div>
+              <a href="produto.html" class="btn-accent d-inline-flex align-items-center text-decoration-none"><i class="bi bi-plus-lg me-1"></i>Cadastrar</a>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Descrição</th>
+                  <th>Preço</th>
+                  <th>Quantidade</th>
+                  <th class="text-end">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="produtos">
+                <tr><td colspan="6" class="text-center text-muted py-4">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Modal: histórico de alterações -->
+    <div class="modal fade" id="modalHistorico" tabindex="-1" aria-labelledby="tituloHistorico" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="tituloHistorico">Histórico de alterações</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-secondary small" id="produtoHistorico"></p>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle">
+                <thead>
+                  <tr><th>Data</th><th>Campo</th><th>Valor antigo</th><th>Valor novo</th></tr>
+                </thead>
+                <tbody id="historico"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: confirmar exclusão -->
+    <div class="modal fade" id="modalExcluir" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Excluir produto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            Deseja mesmo excluir <strong id="nomeExcluir"></strong>? O histórico de alterações dele também será apagado.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-danger" id="btnConfirmarExcluir">Excluir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container">
+      <div class="copyright text-center">
+        <p class="mb-0">© <strong class="px-1 sitename">Estoque</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aviso (toast) usado por mostrarMensagem() -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center border-0 text-white" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <!-- Funções compartilhadas (api, mostrarMensagem, configurarFormulario) -->
+  <script src="assets/js/estoque.js"></script>
+  <script src="assets/js/lista.js"></script>
+
+</body>
+
+</html>
